@@ -2,16 +2,17 @@ package pageObjects;
 
 
 
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import testBase.TestBase;
 
-public class HomePageObjects  extends TestBase{
+public class HomePageObjects{
 	
-	@FindBy(xpath = "//a[text()='Login']")
-	WebElement loginButton;
+	@FindBy(xpath = "//button[.='Login']")
+	private WebElement loginButton;
 	
 	
 	@FindBy( xpath = "//a[text()='SignUp']")
@@ -19,18 +20,16 @@ public class HomePageObjects  extends TestBase{
 	
 	
 	//constructor - to use initElement method
-			public HomePageObjects() {
+			public HomePageObjects(WebDriver driver) {
 				PageFactory.initElements(driver, this);
 			}
 			
 			public void loginButton() {
-				System.out.println(driver);
 				loginButton.click();
 				
 			}
 			
 			public void signUpButton() {
-				System.out.println(driver);
 				signUpButton.click();
 			}
 

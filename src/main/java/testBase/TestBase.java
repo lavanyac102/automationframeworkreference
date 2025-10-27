@@ -58,7 +58,7 @@ public class TestBase extends ObjectsRepo{
 	@BeforeMethod   /// it will get execute before each test method within current class
 	public void setupMethod() throws Exception {
 		LaunchBrowserAndNavigate();
-		homePageObjects = new HomePageObjects();
+		homePageObjects = new HomePageObjects(driver);
 		loginPageObjects = new LoginPageObjects();
 		salesManagerObjects = new SalesManagerObjects();
 		verifyManger = new VerificationManPageObjects();
